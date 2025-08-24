@@ -74,6 +74,7 @@ public class ProjectCompiler(DocumentCompiler documentCompiler)
                     OutputFolder = options.OutputFolder,
                     OutputFilePath = PathUtils.PrepareOutputPath(policyFileName, options.FileExtension),
                     FormatCode = options.FormatCode,
+                    IncludeDocumentation = options.IncludeDocumentation,
                     XmlWriterSettings = options.XmlWriterSettings,
                     DocumentationComment = documentResult.DocumentationComment,
                 });
