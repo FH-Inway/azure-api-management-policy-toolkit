@@ -12,4 +12,5 @@ public interface IDocumentCompilationResult
 {
     XElement Document { get; }
     ImmutableArray<Diagnostic> Errors { get; }
+    string? DocumentationComment { get; }
 }

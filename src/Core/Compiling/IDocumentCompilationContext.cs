@@ -24,4 +24,5 @@ public interface IDocumentCompilationContext
     /// This is set by WithId() calls and cleared after AddPolicy() uses it.
     /// </summary>
     string? PendingPolicyId { get; set; }
+    string? CurrentComment { get; }
 }
