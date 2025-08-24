@@ -75,6 +75,7 @@ public class ProjectCompiler(DocumentCompiler documentCompiler)
                     OutputFilePath = PathUtils.PrepareOutputPath(policyFileName, options.FileExtension),
                     FormatCode = options.FormatCode,
                     XmlWriterSettings = options.XmlWriterSettings,
+                    DocumentationComment = documentResult.DocumentationComment,
                 });
                 await Console.Out.WriteLineAsync($"File '{targetFile}' created");
             }
