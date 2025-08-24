@@ -26,7 +26,8 @@ public class DocumentCompiler
         var documentType = document.ExtractDocumentType(semanticModel);
         var methods = document.DescendantNodes().OfType<MethodDeclarationSyntax>();
         var rootElement = new XElement(documentType == DocumentType.Fragment ? "fragment" : "policies");
-        var context = new DocumentCompilationContext(compilation, document, rootElement);
+        var documentationComment = document.GetClassDocumentationSummary(semanticModel);
+        var context = new DocumentCompilationContext(compilation, document, rootElement, documentationComment);
 
         if (documentType == DocumentType.Fragment)
             CompileFragment(context, methods);
