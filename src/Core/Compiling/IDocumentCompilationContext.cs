@@ -18,4 +18,5 @@ public interface IDocumentCompilationContext
 
     XElement RootElement { get; }
     XElement CurrentElement { get; }
+    string? CurrentComment { get; }
 }

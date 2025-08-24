@@ -8,11 +8,15 @@ using Microsoft.CodeAnalysis;
 
 namespace Microsoft.Azure.ApiManagement.PolicyToolkit.Compiling;
 
-public class DocumentCompilationContext(Compilation compilation, SyntaxNode syntaxRoot, XElement currentElement)
-    : IDocumentCompilationContext, IDocumentCompilationResult
+public class DocumentCompilationContext(
+    Compilation compilation,
+    SyntaxNode syntaxRoot,
+    XElement currentElement,
+    string? currentComment = null
+) : IDocumentCompilationContext, IDocumentCompilationResult
 {
     public DocumentCompilationContext(IDocumentCompilationContext parent, XElement currentElement)
-        : this(parent.Compilation, parent.SyntaxRoot, currentElement)
+        : this(parent.Compilation, parent.SyntaxRoot, currentElement, parent.CurrentComment)
     {
         RootElement = parent.RootElement;
         Diagnostics = parent.Diagnostics;
@@ -26,7 +30,9 @@ public class DocumentCompilationContext(Compilation compilation, SyntaxNode synt
     public XElement RootElement { get; } = currentElement;
     public XElement CurrentElement { get; } = currentElement;
     public IList<Diagnostic> Diagnostics { get; } = new List<Diagnostic>();
+    public string? CurrentComment { get; } = currentComment;
 
     public XElement Document => CurrentElement;
     public ImmutableArray<Diagnostic> Errors => [..Diagnostics];
+    public string? DocumentationComment { get; } = currentComment;
 }
