@@ -13,6 +13,7 @@ public class CompilerOptions
     private string SourcePath { get; }
     private string OutputPath { get; }
     private bool Format { get; }
+    private bool IncludeDocumentation { get; }
     private string FileExtension { get; }
 
     private XmlWriterSettings XmlWriterSettings => new()
@@ -33,6 +34,7 @@ public class CompilerOptions
 
         FileExtension = configuration["ext"] ?? "xml";
         Format = bool.TryParse(configuration["format"] ?? "true", out var fmt) && fmt;
+        IncludeDocumentation = bool.TryParse(configuration["include-documentation"] ?? "false", out var includeDoc) && includeDoc;
     }
 
     public bool IsProjectSource
@@ -66,6 +68,7 @@ public class CompilerOptions
         SourceFolder = SourcePath,
         OutputFolder = OutputPath,
         FormatCode = Format,
+        IncludeDocumentation = IncludeDocumentation,
         FileExtension = FileExtension,
         XmlWriterSettings = XmlWriterSettings,
     };
@@ -78,6 +81,7 @@ public class CompilerOptions
                 : throw new InvalidOperationException("Project path not found"),
         OutputFolder = OutputPath,
         FormatCode = Format,
+        IncludeDocumentation = IncludeDocumentation,
         FileExtension = FileExtension,
         XmlWriterSettings = XmlWriterSettings,
     };
