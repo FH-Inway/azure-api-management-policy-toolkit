@@ -56,4 +56,31 @@ public static class SyntaxExtensions
                         documentAttributeSymbol)) != null
             );
     }
+
+    public static string? GetClassDocumentationSummary(this ClassDeclarationSyntax document,
+        SemanticModel model)
+    {
+        var trivia = document.GetLeadingTrivia();
+        var xmlDoc = trivia
+            .Select(t => t.GetStructure())
+            .OfType<DocumentationCommentTriviaSyntax>()
+            .FirstOrDefault();
+        if (xmlDoc == null) return null;
+
+        var summary = xmlDoc.Content
+            .OfType<XmlElementSyntax>()
+            .FirstOrDefault(e => e.StartTag.Name.LocalName.Text == "summary");
+        if (summary == null) return null;
+
+        // Since the summary for policies and fragments can contain XML expressions,
+        // it cannot be parsed to XML.
+        var summaryContent = summary.Content.Select(
+                    c => c
+                        .ToString()
+                        .Replace("///", "   ")
+                        .Replace("</summary>", "")
+                );
+
+        return string.Concat(summaryContent);
+    }
 }
