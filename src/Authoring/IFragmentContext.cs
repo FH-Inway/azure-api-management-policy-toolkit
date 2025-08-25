@@ -600,7 +600,10 @@ public interface IFragmentContext : IHaveExpressionContext
     /// <param name="value">
     /// Specifies the value of the variable to be set. Policy expressions are allowed.
     /// </param>
-    void SetVariable(string name, [ExpressionAllowed] object value);
+    /// <param name="policyId">
+    /// Specifies the ID of the policy. Policy expressions are allowed.
+    /// </param>
+    void SetVariable(string name, [ExpressionAllowed] object value, string? policyId = null);
 
     /// <summary>
     /// Adds a trace message to the trace log.<br />
