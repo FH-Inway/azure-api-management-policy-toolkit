@@ -134,6 +134,15 @@ The compiler is a dotnet tool whose command name is `azure-apim-policy-compiler`
 The `--o` parameter is an output folder for generated policy documents. The `--format` parameter is a flag which tells
 the compiler to format the generated document.
 
+The `--indentation` parameter controls the characters used to indent the generated XML. It accepts `tab` (a single tab
+character) or a number of spaces (for example `4`). When omitted, the compiler uses two spaces. Use `--indentation tab`
+when embedding the generated XML into a `Microsoft.ApiManagement/service/policyFragments` Bicep resource with the
+`rawxml` format to avoid false `What-If` differences caused by space-based indentation.
+
+```shell
+dotnet azure-apim-policy-compiler --s .\Contoso.Apis.Policies --o . --format true --indentation tab
+```
+
 The compiler will generate `ApiOperationPolicy.xml` file in the solution folder. The generated file should have the
 following
 content:

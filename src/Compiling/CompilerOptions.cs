@@ -15,10 +15,14 @@ public class CompilerOptions
     private bool Format { get; }
     private bool IncludeDocumentation { get; }
     private string FileExtension { get; }
+    private string IndentChars { get; }
 
     private XmlWriterSettings XmlWriterSettings => new()
     {
-        OmitXmlDeclaration = true, ConformanceLevel = ConformanceLevel.Fragment, Indent = Format
+        OmitXmlDeclaration = true,
+        ConformanceLevel = ConformanceLevel.Fragment,
+        Indent = Format,
+        IndentChars = IndentChars,
     };
 
     public CompilerOptions(IConfigurationRoot configuration)
@@ -35,6 +39,42 @@ public class CompilerOptions
         FileExtension = configuration["ext"] ?? "xml";
         Format = bool.TryParse(configuration["format"] ?? "true", out var fmt) && fmt;
         IncludeDocumentation = bool.TryParse(configuration["include-documentation"] ?? "false", out var includeDoc) && includeDoc;
+        IndentChars = ParseIndentChars(configuration["indentation"] ?? configuration["indent"]);
+    }
+
+    private static string ParseIndentChars(string? indentation)
+    {
+        if (string.IsNullOrEmpty(indentation))
+        {
+            return "  ";
+        }
+
+        if (indentation.Equals("tab", StringComparison.OrdinalIgnoreCase) ||
+            indentation.Equals("tabs", StringComparison.OrdinalIgnoreCase) ||
+            indentation.Equals("\\t", StringComparison.OrdinalIgnoreCase))
+        {
+            return "\t";
+        }
+
+        if (indentation.Equals("space", StringComparison.OrdinalIgnoreCase) ||
+            indentation.Equals("spaces", StringComparison.OrdinalIgnoreCase))
+        {
+            return "  ";
+        }
+
+        if (int.TryParse(indentation, out var spaceCount))
+        {
+            if (spaceCount < 0)
+            {
+                throw new ArgumentException(
+                    $"Invalid indentation value '{indentation}'. Number of spaces cannot be negative.");
+            }
+
+            return new string(' ', spaceCount);
+        }
+
+        throw new ArgumentException(
+            $"Invalid indentation value '{indentation}'. Use 'tab', a number of spaces (e.g. '4'), or omit to use the default of two spaces.");
     }
 
     public bool IsProjectSource
