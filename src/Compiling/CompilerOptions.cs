@@ -16,6 +16,7 @@ public class CompilerOptions
     private bool IncludeDocumentation { get; }
     private string FileExtension { get; }
     private string IndentChars { get; }
+    private bool RawXml { get; }
 
     private XmlWriterSettings XmlWriterSettings => new()
     {
@@ -40,6 +41,28 @@ public class CompilerOptions
         Format = bool.TryParse(configuration["format"] ?? "true", out var fmt) && fmt;
         IncludeDocumentation = bool.TryParse(configuration["include-documentation"] ?? "false", out var includeDoc) && includeDoc;
         IndentChars = ParseIndentChars(configuration["indentation"] ?? configuration["indent"]);
+        RawXml = ParseRawXml(configuration["policy-format"] ?? configuration["pf"]);
+    }
+
+    private static bool ParseRawXml(string? policyFormat)
+    {
+        if (string.IsNullOrEmpty(policyFormat))
+        {
+            return true;
+        }
+
+        if (policyFormat.Equals("rawxml", StringComparison.OrdinalIgnoreCase))
+        {
+            return true;
+        }
+
+        if (policyFormat.Equals("xml", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        throw new ArgumentException(
+            $"Invalid policy format value '{policyFormat}'. Use 'rawxml' (default) or 'xml'.");
     }
 
     private static string ParseIndentChars(string? indentation)
@@ -111,6 +134,7 @@ public class CompilerOptions
         IncludeDocumentation = IncludeDocumentation,
         FileExtension = FileExtension,
         XmlWriterSettings = XmlWriterSettings,
+        RawXml = RawXml,
     };
 
     public ProjectCompilerOptions ToProjectCompilerOptions() => new()
@@ -124,5 +148,6 @@ public class CompilerOptions
         IncludeDocumentation = IncludeDocumentation,
         FileExtension = FileExtension,
         XmlWriterSettings = XmlWriterSettings,
+        RawXml = RawXml,
     };
 }

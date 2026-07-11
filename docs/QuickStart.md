@@ -143,6 +143,15 @@ when embedding the generated XML into a `Microsoft.ApiManagement/service/policyF
 dotnet azure-apim-policy-compiler --s .\Contoso.Apis.Policies --o . --format true --indentation tab
 ```
 
+The `--policy-format` parameter (alias `--pf`) selects how policy expressions are encoded: `rawxml` (the default,
+expressions written verbatim) or `xml` (reserved characters XML-encoded for the standards-compliant content
+format). See the [Output format guide](./OutputFormat.md) for the trade-offs between the two formats and how they
+map to the API Management content format.
+
+```shell
+dotnet azure-apim-policy-compiler --s .\Contoso.Apis.Policies --o . --format true --policy-format xml
+```
+
 The compiler will generate `ApiOperationPolicy.xml` file in the solution folder. The generated file should have the
 following
 content:

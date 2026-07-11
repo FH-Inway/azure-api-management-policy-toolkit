@@ -76,6 +76,7 @@ public class ProjectCompiler(DocumentCompiler documentCompiler)
                     FormatCode = options.FormatCode,
                     IncludeDocumentation = options.IncludeDocumentation,
                     XmlWriterSettings = options.XmlWriterSettings,
+                    RawXml = options.RawXml,
                     DocumentationComment = documentResult.DocumentationComment,
                 });
                 await Console.Out.WriteLineAsync($"File '{targetFile}' created");

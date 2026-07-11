@@ -59,6 +59,7 @@ public class DirectoryCompiler(DocumentCompiler compiler)
                     FormatCode = options.FormatCode,
                     IncludeDocumentation = options.IncludeDocumentation,
                     XmlWriterSettings = options.XmlWriterSettings,
+                    RawXml = options.RawXml,
                     DocumentationComment = documentResult.DocumentationComment,
                 });
                 Console.Out.WriteLine($"File '{targetFile}' created");
